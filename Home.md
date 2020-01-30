@@ -326,7 +326,3 @@ writer.close()
 ```
 ![.](https://github.com/functional-programming-utpl-cc/proyectointegrador-valarmorghulis/blob/master/Imagen2.png)
 
-
-
-
-
