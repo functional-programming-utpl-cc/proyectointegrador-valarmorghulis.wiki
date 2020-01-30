@@ -128,7 +128,7 @@ tweets_dia.foreach(writer.write(_)) //escribimos la variable que contiene nuestr
 writer.close() //escribimos la variable que contiene nuestra consulta y usamos la función foreach para escribirla
 
 ```
-
+![ñ](https://github.com/functional-programming-utpl-cc/proyectointegrador-valarmorghulis/blob/master/Imag1.png)
 
 Segunda consulta:
 * Número de Tweets y ReTweets por hora
@@ -152,18 +152,14 @@ val writer = out.asCsvWriter[(Int,Int,Int)](rfc.withHeader("hour","tweets","retw
 tweets_hora.foreach(writer.write(_))
 writer.close()
 ```
+![{](https://github.com/functional-programming-utpl-cc/proyectointegrador-valarmorghulis/blob/master/Image2.png)
 Tercera consulta:
 * Aplicaciones más utilizadas para publicar Tweets
 ```scala
 val devicesn = values.map(x=> x.source.split("<")).flatten //=> aquí creamos la variable devicesn la cual toma el valor al aplicar la función map en values y obtener los datos en el atributo source y sobre el contenido que tienen los valores en este atributo aplicamos la función Split que nos sirve para dividir una cadena según un carácter que en este caso es “<”, después de esto nos quedaría una lista de listas con todos los caracteres por lo que usamos la función flatten para volver a tener una sola cadena. 
 val devices2n = devicesn.map(x=>x.split(">").last) //aquí creamos la variable devices2n la cual toma el valor al aplicar la función map en devicesn y volver a aplicar la función Split  con el caracter“>”, y aplicamos la función last que nos devuelve el ultimo elemento de una lista por lo que ya no es necesario aplicar la función flatten dado a que tendríamos una lista con el ultimo elemento que vendría a ser la aplicación que se esta usando 
 val devices2 = ListMap(devices2n.groupBy(identity).map( 
-  {case(k,v) => (k, v.length)}).toSeq.sortWith( 
-  _._2 > _._2):_*) //creamos la variable devices2 que ya es el resultado de nuestra consulta y cuyo valor se obtiene al aplicar una listmap sobre la lista devices2n, la función listmap a diferencia de map esta devuelve los elementos en el orden opuesto en el que los inserto, esto nos ayudara al momento de ordenar la tabla, aplicamos la función groupBy en la lista devices2n y ponemos  de argumento “identitty” es decir la función agrupara según los valores dentro de devicesn y las veces que se repiten en forma de una nueva lista, ahora aplicamos la función map  y usamos case(k,v) es decir que en caso de que existan dos elementos en la lista devolverá el primer elemento y la longitud del segundo elemento es otra lista
-
-val devices = ListMap(values.map(tweet => tweet.source.split(" ").last).groupBy(identity).map(
-  {case(k,v) => (k, v.length)}).toSeq.sortWith(
-  _._2 > _._2):_*)
+  {case(k,v) => (k, v.length)}) //creamos la variable devices2 que ya es el resultado de nuestra consulta y cuyo valor se obtiene al aplicar una listmap sobre la lista devices2n, la función listmap a diferencia de map esta devuelve los elementos en el orden opuesto en el que los inserto, esto nos ayudara al momento de ordenar la tabla, aplicamos la función groupBy en la lista devices2n y ponemos  de argumento “identitty” es decir la función agrupara según los valores dentro de devicesn y las veces que se repiten en forma de una nueva lista, ahora aplicamos la función map  y usamos case(k,v) es decir que en caso de que existan dos elementos en la lista devolverá el primer elemento y la longitud del segundo elemento es otra lista
 ```
 ```scala
 
@@ -173,6 +169,7 @@ val writer = out.asCsvWriter[(String,Int)](rfc.withHeader("device","count"))
 devices2.foreach(writer.write(_))
 writer.close()
 ```
+![l](https://github.com/functional-programming-utpl-cc/proyectointegrador-valarmorghulis/blob/master/Image3.png)
 cuarta consulta:
 *  Distribucion de hashtags
 
@@ -190,15 +187,17 @@ val writer = out.asCsvWriter[(Int,Int)](rfc.withHeader("number_hashtags","count"
 numHashtag.foreach(writer.write(_))
 writer.close())
 ```
- Quinta consulta:
+![,](https://github.com/functional-programming-utpl-cc/proyectointegrador-valarmorghulis/blob/master/Image4.png)
+ 
+Quinta consulta:
  * Distribucion de menciones
 
 -Creamos la variable distribucion_user_mentions cuyo valor se obtiene al  realizar un map sobre values  y llamar la función ujson.read que nos permite leer el texto en formato json que en este caso está en el atributo entitiesStr , leemos el atributo entitiesStr y aplicamos la función “obj” para navegar en el json y obtener la sección user_mentions, usamos la función “.arr” para transformarlo en un array  con todas las user_mentions que poseía ese tweet y aplicamos la función length para obtener la cantidad de user_mentions que tenia ese tweet ahora aplicamos la función “groupBy(identity)”  y tendremos una lista de listas con el numero de menciones y todas las veces que esta repetido ahora aplicamos una función map  un case (k,v) y obtenemos el (k,v.length) como en las consultas anteriores
 ```scala 
 
-val numHashtag = values.map(tweet => ujson.read(tweet.entitiesStr).obj("hashtags").arr.length).groupBy(
-      identity).map({case(k,v)=>
-      (k,v.length)}) 
+val distribucion_user_mentions = values.map(tweet => ujson.read(tweet.entitiesStr).obj("user_mentions").arr.length).
+  groupBy(identity).map({case(k,v)=>
+      (k,v.length)})
 ```
 ```scala
 
@@ -208,6 +207,8 @@ val writer = out.asCsvWriter[(Int,Int)](rfc.withHeader("number_user_mentions","c
 distribucion_user_mentions.foreach(writer.write(_))
 writer.close()
 ```
+![j](https://github.com/functional-programming-utpl-cc/proyectointegrador-valarmorghulis/blob/master/Image5.png)
+
 Sexta consulta:
  * Distribucion de urls
 
@@ -223,7 +224,9 @@ val writer = out.asCsvWriter[(Int,Int)](rfc.withHeader("numer_urls","count"))
 distribucion_urls.foreach(writer.write(_))
 writer.close()
 ```
-Septima consulta:
+![h](https://github.com/functional-programming-utpl-cc/proyectointegrador-valarmorghulis/blob/master/Image6.png)
+
+Séptima consulta:
 *  Distribución de media
 
 -Creamos la variable media cuyo valor se obtiene al  realizar un map sobre values  y usamos la función try(la función sirve para controlar las excepciones y errores que pueda dar un proceso) que intenta llamar la función ujson.read y leer el atributo entitiesStr y a su ves intenta aplicar la función “obj” para navegar en el json y obtener la sección media,  ahora usamos la función match para controlar los resultados que nos dio el try en caso de  que el try nos devuelva un success devolvemos la cadena “success”  y en caso de que nos devuelva failure devolvemos la cadena “failure”, ahora aplicamos la función “groupBy(identity)”  y tendremos una lista de listas con el numero de urls y todas las veces que esta repetido ahora aplicamos una función map  un case (k,v) y obtenemos el (k,v.length) como en las consultas anteriores.
@@ -238,6 +241,8 @@ val writer = out.asCsvWriter[(String,Int)](rfc.withHeader("opcion","count"))
 media.foreach(writer.write(_))
 writer.close()
 ```
+![d](https://github.com/functional-programming-utpl-cc/proyectointegrador-valarmorghulis/blob/master/Image7.png)
+
 Octava consulta
 * Existe una correlación entre el número de amigos y la cantidad de seguidores?
 “El Coeficiente de Correlación de Pearson es una medida de la correspondencia o relación lineal entre dos variables cuantitativas aleatorias. En palabras más simples se puede definir como un índice utilizado para medir el grado de relación que tienen dos variables, ambas cuantitativas” (Riquelme, 2019). 
